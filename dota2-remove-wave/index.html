@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dota 2 移除招手</title>
+  <meta name="description" content="解除嘲讽与主动物品快捷键，避免对局中误触招手动作。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="hero">
+    <p class="brand">DOTA 2 · WAVE OFF</p>
+    <h1>移除招手</h1>
+    <p class="lede">清掉嘲讽与主动物品键位，对局里不再误触招手。</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#steps">开始设置</a>
+      <a class="btn ghost" href="autoexec.cfg" download>下载 autoexec.cfg</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="steps" class="panel">
+      <h2>游戏内解除绑定</h2>
+      <p class="support">官方中文对应：嘲讽物品、主动物品（含招手类动作）。</p>
+      <ol class="steps">
+        <li>
+          <span class="num">01</span>
+          <div>
+            <h3>打开高级快捷键</h3>
+            <p>主界面左上角齿轮 → 快捷键 → 高级快捷键设置 → 单位动作。</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <div>
+            <h3>找到这两项</h3>
+            <p><strong>嘲讽物品</strong>（默认常为 <kbd>T</kbd>）与 <strong>主动物品</strong>。</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <div>
+            <h3>清空键位</h3>
+            <p>点选键位后按 <kbd>Delete</kbd> / <kbd>Backspace</kbd>，或右键清除，再点应用。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="panel alt">
+      <h2>可选：autoexec.cfg</h2>
+      <p class="support">若设置里已清空，仍可用配置文件保险；游戏内绑定优先于 cfg。</p>
+      <pre class="cfg" id="cfg-block"><code>// Dota 2 — 移除招手 / 嘲讽误触
+// 路径: dota 2 beta/game/dota/cfg/autoexec.cfg
+// 先在设置清空「嘲讽物品」「主动物品」键位再使用。
+
+unbind "t"
+unbind "'"
+unbind "\"
+
+echo "[wave-off] taunt / action item keys cleared"</code></pre>
+      <div class="cta-row compact">
+        <button type="button" class="btn primary" id="copy-cfg">复制配置</button>
+        <a class="btn ghost" href="autoexec.cfg" download>下载文件</a>
+      </div>
+      <p class="note" id="copy-status" hidden>已复制到剪贴板。</p>
+    </section>
+
+    <section class="panel">
+      <h2>额外说明</h2>
+      <ul class="bullets">
+        <li>卸下英雄装配里的嘲讽 / 动作物品，可进一步避免自动播放。</li>
+        <li>别人打赏触发的招手动画目前无法在官方设置中彻底关闭。</li>
+        <li>「不允许传入聊天」可减少部分干扰，但不保证屏蔽全部打赏提示。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>仅本地键位指引 · 不修改游戏客户端文件</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
